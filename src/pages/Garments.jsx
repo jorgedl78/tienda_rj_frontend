@@ -9,6 +9,8 @@ import axios from "axios";
 
 export default function Garments() {
 
+  const apiUrl = import.meta.env.VITE_API_URL;
+
   const [filters, setFilters] = useState({
     descripcion: "",
     talla: "",
@@ -91,7 +93,7 @@ export default function Garments() {
   
 
   useEffect(() => {
-    fetch("http://localhost:3000/api/prendas")
+    fetch(`${apiUrl}/api/prendas`)
       .then((res) => res.json())
       .then((data) => {
         //console.log("Prendas recibidas del backend:", data); // 👈 aquí
@@ -104,7 +106,7 @@ export default function Garments() {
   useEffect(() => {
     const fetchTallas = async () => {
       try {
-        const response = await axios.get("http://localhost:3000/api/tablas/tallas"); // ajusta la URL según tu backend
+        const response = await axios.get(`${apiUrl}/api/tablas/tallas`); // ajusta la URL según tu backend
         setTallas(response.data);
       } catch (error) {
         console.error("Error al traer tallas:", error);
@@ -115,28 +117,28 @@ export default function Garments() {
   }, []);
 
   useEffect(() => {
-    fetch("http://localhost:3000/api/tablas/estados") // tu endpoint real
+    fetch(`${apiUrl}/api/tablas/estados`) // tu endpoint real
       .then((res) => res.json())
       .then((data) => setEstados(data))
       .catch((err) => console.error("Error cargando estados:", err));
   }, []);
 
   useEffect(() => {
-    fetch("http://localhost:3000/api/tablas/tipos") // tu endpoint real
+    fetch(`${apiUrl}/api/tablas/tipos`) // tu endpoint real
       .then((res) => res.json())
       .then((data) => setTipos(data))
       .catch((err) => console.error("Error cargando tipos:", err));
   }, []);
   
   useEffect(() => {
-    fetch("http://localhost:3000/api/proveedores") // tu endpoint real
+    fetch(`${apiUrl}/api/proveedores`) // tu endpoint real
       .then((res) => res.json())
       .then((data) => setProveedores(data))
       .catch((err) => console.error("Error cargando proveedores:", err));
   }, []);
   
   useEffect(() => {
-    fetch("http://localhost:3000/api/tablas/ubicaciones") // tu endpoint real
+    fetch(`${apiUrl}/api/tablas/ubicaciones`) // tu endpoint real
       .then((res) => res.json())
       .then((data) => setUbicaciones(data))
       .catch((err) => console.error("Error cargando ubicaciones:", err));
@@ -155,7 +157,7 @@ export default function Garments() {
 
       if(modalMode === "agregar"){
 
-          const response = await fetch("http://localhost:3000/api/prendas", {
+          const response = await fetch(`${apiUrl}/api/prendas`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(form),
@@ -175,7 +177,7 @@ export default function Garments() {
         }
         else if (modalMode === "editar") {
         // PUT -> actualizar prenda existente
-        const response = await fetch(`http://localhost:3000/api/prendas/${currentGarment.id_prenda}`, {
+        const response = await fetch(`${apiUrl}/api/prendas/${currentGarment.id_prenda}`, {
           method: "PUT",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(form),
@@ -307,7 +309,7 @@ export default function Garments() {
               >
                 <option value="">Seleccione proveedor</option>
                 {proveedores.map((p) => (
-                    <option key={p.id_proveedor} value={String(p.id_proveedor)}>{p.nombre}</option>
+                    <option key={p.id_proveedor} value={String(p.id_proveedor)}>{(p.id_proveedor) + '-' + p.nombre}</option>
                 ))}
               </select>
 

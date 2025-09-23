@@ -10,11 +10,13 @@ export default function LoginForm() {
   const { login } = useContext(AuthContext);
   const navigate = useNavigate();
 
+  const apiUrl = import.meta.env.VITE_API_URL;
+
   const handleSubmit = async (e) => {
     e.preventDefault();
 
     try {
-      const response = await axios.post("http://localhost:3000/api/login", {
+      const response = await axios.post(`${apiUrl}/api/login`, {
         email: email,
         clave: clave,
       });
@@ -22,7 +24,7 @@ export default function LoginForm() {
       const { usuario } = response.data;
 
       login(usuario);
-      navigate("/dashboard");
+      navigate("/garmetns");
     } catch (error) {
       alert("Error al iniciar sesión. Verifica tus credenciales.");
       console.error(error);

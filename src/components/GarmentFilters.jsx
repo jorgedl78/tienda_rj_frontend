@@ -48,7 +48,7 @@ export default function GarmentFilters({ filters, setFilters, tallas, estados, t
       >
         <option value="">Proveedor</option>
         {proveedores.map((p) => (
-            <option key={p.id_proveedor} value={p.nombre}>{p.nombre}</option>
+            <option key={p.id_proveedor} value={p.nombre}>{p.id_proveedor + '-' + p.nombre}</option>
         ))}
       </select>
     </div>
